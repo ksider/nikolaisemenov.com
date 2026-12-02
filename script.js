@@ -121,22 +121,38 @@ function syncPageScrollLock(){
   updateConsultingMotion();
 })();
 
+var METRIKA_COUNTER_ID = 16681432;
+
+function trackMetrikaGoal(goalName, parameters){
+  if (typeof window.ym !== 'function') return;
+
+  window.ym(METRIKA_COUNTER_ID, 'reachGoal', goalName, parameters);
+}
+
 function trackModalOpen(id){
   if (typeof window.op === 'function') {
     window.op('track', 'modal_opened', { dialog_id: id });
   }
+
+  trackMetrikaGoal('portfolio_modal_opened', { dialog_id: id });
 }
 
 document.addEventListener('click', function(e){
   var link = e.target.closest('a[data-openpanel-link]');
-  if (!link || typeof window.op !== 'function') return;
+  if (!link) return;
 
   var source = link.dataset.openpanelSource || 'header';
-  window.op('track', source + '_' + link.dataset.openpanelLink + '_clicked', {
+  var properties = {
     link_name: link.dataset.openpanelLink,
     link_type: link.dataset.openpanelLinkType,
     link_source: source
-  });
+  };
+
+  if (typeof window.op === 'function') {
+    window.op('track', source + '_' + link.dataset.openpanelLink + '_clicked', properties);
+  }
+
+  trackMetrikaGoal('portfolio_link_clicked', properties);
 });
 
 (function(){
