@@ -51,6 +51,40 @@ body::after {
   mask-image: radial-gradient(ellipse 80% 90% at 50% 0%, #000 42%, transparent 72%);
 }
 
+// From Uiverse.io by Gautammsharma - https://uiverse.io/Gautammsharma/perfect-insect-42
+// MIT License, Copyright (c) Gautammsharma (Gautam Sharma)
+.site-grid-scatter {
+  position: absolute;
+  top: 100vh;
+  top: 100svh;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.site-grid-scatter span {
+  position: absolute;
+  width: clamp(360px, 50vw, 760px);
+  aspect-ratio: 1.35;
+  opacity: .72;
+  background-image:
+    linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+    linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+  background-size: 20px 30px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+}
+
+.site-grid-scatter span:nth-child(1) { top: 5%; left: -16%; }
+.site-grid-scatter span:nth-child(2) { top: 18%; right: -15%; width: clamp(320px, 44vw, 660px); }
+.site-grid-scatter span:nth-child(3) { top: 31%; left: -9%; width: clamp(300px, 42vw, 620px); }
+.site-grid-scatter span:nth-child(4) { top: 43%; right: -11%; }
+.site-grid-scatter span:nth-child(5) { top: 58%; left: -14%; width: clamp(330px, 46vw, 700px); }
+.site-grid-scatter span:nth-child(6) { top: 72%; right: -13%; width: clamp(310px, 43vw, 650px); }
+.site-grid-scatter span:nth-child(7) { top: 88%; left: -4%; width: clamp(320px, 45vw, 680px); }
+
 .page {
   position: relative;
   z-index: 1;
