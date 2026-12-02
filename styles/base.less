@@ -31,6 +31,26 @@ body::before {
   opacity: .1;
 }
 
+// From Uiverse.io by Gautammsharma - https://uiverse.io/Gautammsharma/perfect-insect-42
+// MIT License, Copyright (c) Gautammsharma (Gautam Sharma)
+body::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 100vh;
+  height: 100svh;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+    linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+  background-size: 20px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 0%, #000 42%, transparent 72%);
+  mask-image: radial-gradient(ellipse 80% 90% at 50% 0%, #000 42%, transparent 72%);
+}
+
 .page {
   position: relative;
   z-index: 1;
