@@ -20,6 +20,21 @@ body::before {
   background-size: 600px 600px;
   opacity: 0.1;
 }
+body::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 100vh;
+  height: 100svh;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px), linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+  background-size: 20px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 0%, #000 42%, transparent 72%);
+  mask-image: radial-gradient(ellipse 80% 90% at 50% 0%, #000 42%, transparent 72%);
+}
 .page {
   position: relative;
   z-index: 1;
@@ -176,7 +191,7 @@ h1 {
 .avatar::before {
   content: '';
   position: absolute;
-  inset: -20px;
+  inset: -10px;
   background: url('assets/avatar-handdrawn-ring.png') center / 100% 100% no-repeat;
   pointer-events: none;
 }
