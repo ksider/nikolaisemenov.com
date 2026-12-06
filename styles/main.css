@@ -1580,12 +1580,12 @@ dialog.lightbox-dialog .modal-close:hover {
 .role-swap-original::after {
   content: '';
   position: absolute;
-  top: 67%;
+  top: 30%;
   right: -2px;
   left: -2px;
-  height: 2px;
-  border-radius: 999px;
-  background: #e63946;
+  height: 1.2em;
+  background: #f5f8fa;
+  clip-path: polygon(1% 14%, 8% 3%, 16% 8%, 25% 1%, 37% 6%, 48% 0%, 60% 7%, 72% 2%, 84% 8%, 99% 3%, 97% 24%, 100% 43%, 96% 61%, 99% 82%, 93% 98%, 82% 92%, 70% 100%, 58% 93%, 45% 99%, 32% 94%, 19% 100%, 8% 92%, 0% 78%, 3% 59%, 0% 38%);
   opacity: 0;
   transform: rotate(-2deg) scaleX(0.15);
   transform-origin: left center;
@@ -1593,7 +1593,7 @@ dialog.lightbox-dialog .modal-close:hover {
 }
 .role-swap-replacement {
   position: absolute;
-  top: -0.5em;
+  top: 0.2em;
   left: 3em;
   color: #e63946;
   font-family: 'Cedarville Cursive', cursive;
@@ -1609,7 +1609,7 @@ dialog.lightbox-dialog .modal-close:hover {
 }
 .role-swap:hover .role-swap-original::after {
   opacity: 1;
-  transform: rotate(-2deg) scaleX(1);
+  transform: rotate(-1deg) scaleX(1);
 }
 .role-swap:hover .role-swap-replacement {
   opacity: 1;
