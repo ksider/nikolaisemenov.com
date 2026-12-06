@@ -94,6 +94,20 @@ body::after {
   padding: 0 24px 96px;
 }
 
+.role-focus-dimmer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  // background: fade(@paper, 62%);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+body:has(.role-swap:hover) .role-focus-dimmer {
+  opacity: 1;
+}
+
 // --- Page sections ---
 section.block {
   margin-bottom: 52px;

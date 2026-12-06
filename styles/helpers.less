@@ -18,6 +18,61 @@
   margin: 0 0 0;
 }
 
+.role-swap {
+  position: relative;
+  z-index: 11;
+  display: inline-block;
+  cursor: default;
+}
+
+.role-swap-original {
+  position: relative;
+  display: inline-block;
+}
+
+.role-swap-original::after {
+  content: '';
+  position: absolute;
+  top: 67%;
+  right: -2px;
+  left: -2px;
+  height: 2px;
+  border-radius: 999px;
+  background: #e63946;
+  // box-shadow: 1px 2px 0 fade(#e63946, 38%);
+  opacity: 0;
+  transform: rotate(-2deg) scaleX(.15);
+  transform-origin: left center;
+  transition: opacity 120ms ease, transform 230ms cubic-bezier(.2, .9, .25, 1.15);
+}
+
+.role-swap-replacement {
+  position: absolute;
+  top: -0.5em;
+  left: 3em;
+  color: #e63946;
+  font-family: @annotation-font;
+  font-size: 1.42em;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: rotate(-4deg) translateY(5px);
+  transform-origin: left bottom;
+  transition: opacity 110ms ease 70ms, transform 260ms cubic-bezier(.2, .9, .25, 1.15) 70ms;
+}
+
+.role-swap:hover .role-swap-original::after {
+  opacity: 1;
+  transform: rotate(-2deg) scaleX(1);
+}
+
+.role-swap:hover .role-swap-replacement {
+  opacity: 1;
+  transform: rotate(-4deg) translateY(0);
+}
+
 .highlight {
   font-family: @highlight-font;
   text-transform: none;

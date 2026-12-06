@@ -35,6 +35,59 @@ body::after {
   -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 0%, #000 42%, transparent 72%);
   mask-image: radial-gradient(ellipse 80% 90% at 50% 0%, #000 42%, transparent 72%);
 }
+.site-grid-scatter {
+  position: absolute;
+  top: 100vh;
+  top: 100svh;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.site-grid-scatter span {
+  position: absolute;
+  width: clamp(360px, 50vw, 760px);
+  aspect-ratio: 1.35;
+  opacity: 0.72;
+  background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px), linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+  background-size: 20px 30px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+}
+.site-grid-scatter span:nth-child(1) {
+  top: 5%;
+  left: -16%;
+}
+.site-grid-scatter span:nth-child(2) {
+  top: 18%;
+  right: -15%;
+  width: clamp(320px, 44vw, 660px);
+}
+.site-grid-scatter span:nth-child(3) {
+  top: 31%;
+  left: -9%;
+  width: clamp(300px, 42vw, 620px);
+}
+.site-grid-scatter span:nth-child(4) {
+  top: 43%;
+  right: -11%;
+}
+.site-grid-scatter span:nth-child(5) {
+  top: 58%;
+  left: -14%;
+  width: clamp(330px, 46vw, 700px);
+}
+.site-grid-scatter span:nth-child(6) {
+  top: 72%;
+  right: -13%;
+  width: clamp(310px, 43vw, 650px);
+}
+.site-grid-scatter span:nth-child(7) {
+  top: 88%;
+  left: -4%;
+  width: clamp(320px, 45vw, 680px);
+}
 .page {
   position: relative;
   z-index: 1;
@@ -42,6 +95,17 @@ body::after {
   max-width: 860px;
   margin: 0 auto;
   padding: 0 24px 96px;
+}
+.role-focus-dimmer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+body:has(.role-swap:hover) .role-focus-dimmer {
+  opacity: 1;
 }
 section.block {
   margin-bottom: 52px;
@@ -1502,6 +1566,54 @@ dialog.lightbox-dialog .modal-close:hover {
   font-size: 17px;
   color: #46494B;
   margin: 0 0 0;
+}
+.role-swap {
+  position: relative;
+  z-index: 11;
+  display: inline-block;
+  cursor: default;
+}
+.role-swap-original {
+  position: relative;
+  display: inline-block;
+}
+.role-swap-original::after {
+  content: '';
+  position: absolute;
+  top: 67%;
+  right: -2px;
+  left: -2px;
+  height: 2px;
+  border-radius: 999px;
+  background: #e63946;
+  opacity: 0;
+  transform: rotate(-2deg) scaleX(0.15);
+  transform-origin: left center;
+  transition: opacity 120ms ease, transform 230ms cubic-bezier(0.2, 0.9, 0.25, 1.15);
+}
+.role-swap-replacement {
+  position: absolute;
+  top: -0.5em;
+  left: 3em;
+  color: #e63946;
+  font-family: 'Cedarville Cursive', cursive;
+  font-size: 1.42em;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: rotate(-4deg) translateY(5px);
+  transform-origin: left bottom;
+  transition: opacity 110ms ease 70ms, transform 260ms cubic-bezier(0.2, 0.9, 0.25, 1.15) 70ms;
+}
+.role-swap:hover .role-swap-original::after {
+  opacity: 1;
+  transform: rotate(-2deg) scaleX(1);
+}
+.role-swap:hover .role-swap-replacement {
+  opacity: 1;
+  transform: rotate(-4deg) translateY(0);
 }
 .highlight {
   font-family: 'Homemade Apple', cursive;
