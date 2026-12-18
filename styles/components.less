@@ -23,16 +23,29 @@
   display: flex;
 }
 
-.avatar::before {
-  content: '';
+.avatar-sketch {
   position: absolute;
   top: -30px;
-  left: -20px;right: -20px;
+  left: -20px;
+  width: calc(100% + 40px);
+  max-width: none;
   height: 100%;
-  // background: url('assets/avatar-handdrawn-ring.png') center / 100% 100% no-repeat;
-background: url('assets/ava_sket.png') center / 100% 100% no-repeat;
-  
   pointer-events: none;
+
+  &.is-loaded {
+    animation: avatar-sketch-focus 2.3s ease-in-out both;
+  }
+}
+
+@keyframes avatar-sketch-focus {
+  from {
+    opacity: 0;
+    filter: blur(60px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(1px);
+  }
 }
 
 .avatar-inner {
