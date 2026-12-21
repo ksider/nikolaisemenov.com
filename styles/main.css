@@ -251,6 +251,7 @@ h1 {
   height: 250px;
   padding: 7px;
   display: flex;
+  transform: rotate(-10deg);
 }
 .avatar-sketch {
   position: absolute;
@@ -260,6 +261,7 @@ h1 {
   max-width: none;
   height: 100%;
   pointer-events: none;
+  transform: rotate(-40deg);
 }
 .avatar-sketch.is-loaded {
   animation: avatar-sketch-focus 2.3s ease-in-out both;
