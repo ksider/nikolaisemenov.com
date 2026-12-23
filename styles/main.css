@@ -251,7 +251,7 @@ h1 {
   height: 250px;
   padding: 7px;
   display: flex;
-  transform: rotate(-10deg);
+  transform: rotate(10deg);
 }
 .avatar-sketch {
   position: absolute;
