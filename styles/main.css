@@ -285,7 +285,7 @@ h1 {
 .glitch-layer--1 {
   --c: var(--glitch-1);
   --gx: -6px;
-  --gy: -1px;
+  --gy: -2px;
   --delay: 0.1s;
   --hd: 1.3s;
 }
@@ -299,7 +299,7 @@ h1 {
 .glitch-layer--3 {
   --c: var(--glitch-3);
   --gx: 4px;
-  --gy: -1px;
+  --gy: -2px;
   --delay: 0.3s;
   --hd: 1.5s;
 }
