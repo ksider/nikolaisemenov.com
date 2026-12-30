@@ -253,6 +253,15 @@ h1 {
   display: flex;
   transform: rotate(10deg);
 }
+.avatar-sketch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  height: 100%;
+  pointer-events: none;
+  transform: rotate(-40deg);
+}
 /* слои живут в той же рамке, что и портрет: inset = padding у .avatar */
 /*
 --glitch-art-1: #ff007f;
